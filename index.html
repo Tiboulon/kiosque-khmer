@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kiosque Khmer</title>
+<meta name="description" content="Un magazine de jeux pour apprendre le khmer : mots fléchés, mots mêlés, sudoku.">
+<meta name="theme-color" content="#c9135a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kiosque Khmer"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>html{background:#ffc83d}body{margin:0}.boot{min-height:100vh;min-height:100dvh;display:grid;place-content:center;text-align:center;color:#c9135a;font:700 34px/1.1 Impact,"Arial Narrow",sans-serif}</style>
+<script>
+// Le jeu tient dans dist/ : app.css, app.js, data.json, et un fichier par numéro dans dist/n/ (faits par outils/publier_kiosque.py).
+var JEU = { build: 'ced3b7dc92e2', racine: 'dist/' };
+(function () {
+  var sw = navigator.serviceWorker, vu = 0; try { vu = +sessionStorage.majFaite || 0; } catch (e) { }
+  // une mise à jour téléchargée la dernière fois attend : on la met en place avant d'ouvrir le jeu
+  if (sw && Date.now() - vu > 60000) sw.getRegistration().then(function (r) { if (!r || !r.waiting || !sw.controller) return; sw.addEventListener('controllerchange', function () { try { sessionStorage.majFaite = Date.now(); } catch (e) { } location.reload(); }, { once: true }); r.waiting.postMessage('go'); }).catch(function () { });
+  JEU.donnees = fetch('dist/data.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); JEU.donnees.catch(function () { });
+})();
+</script>
+<link rel="stylesheet" href="dist/app.css"><link rel="modulepreload" href="dist/app.js">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png">
+</head>
+<body><div id="app"><div class="boot" role="status">Kiosque Khmer</div></div>
+<script type="module" src="dist/app.js"></script></body>
+</html>
